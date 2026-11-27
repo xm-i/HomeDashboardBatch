@@ -14,14 +14,13 @@ node {
 
     withCredentials( \
         bindings: [sshUserPrivateKey( \
-          credentialsId: '1f4f3d15-c26b-4d2e-86a7-def517f966b3', \
-          keyFileVariable: 'SSH_KEY', \
-          usernameVariable: 'SSH_USER')]) {
+          credentialsId: '02c7532f-3df9-4393-bddb-eca365b6fef9', \
+          keyFileVariable: 'SSH_KEY')]) {
 
       stage('Deploy'){
-        sh 'scp -pr -i ${SSH_KEY} ./HomeDashboardBatch/bin/Release/net10.0/* ${SSH_USER}@batch-server.internal:/opt/dashboard-batch'
-        sh 'ssh -i ${SSH_KEY} ${SSH_USER}@batch-server.internal chmod 755 /opt/dashboard-batch'
-        sh 'ssh -i ${SSH_KEY} ${SSH_USER}@batch-server.internal chmod 644 /opt/dashboard-batch/appsettings.json'
+        sh 'scp -pr -i ${SSH_KEY} ./HomeDashboardBatch/bin/Release/net10.0/* root@batch-server.internal:/opt/dashboard-batch'
+        sh 'ssh -i ${SSH_KEY} root@batch-server.internal chmod 755 /opt/dashboard-batch'
+        sh 'ssh -i ${SSH_KEY} root@batch-server.internal chmod 644 /opt/dashboard-batch/appsettings.json'
       }
     }
 
@@ -36,5 +35,6 @@ node {
         color: 'danger',
         message: "ダッシュボード(Batch)のデプロイに失敗しました。"
       )
+      throw e
   }
 }
