@@ -1,6 +1,7 @@
 <Project>
   <ItemGroup>
     <PackageReference Update="ConsoleAppFramework" Version="5.4.1" />
+    <PackageReference Update="CsvHelper" Version="33.0.1" />
     <PackageReference Update="HtmlAgilityPack" Version="1.12.1"/>
     <PackageReference Update="HtmlAgilityPack.CssSelectors.NetCore" Version="1.2.1"/>
     <PackageReference Update="Microsoft.Extensions.Options.ConfigurationExtensions" Version="9.0.4" />

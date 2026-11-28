@@ -6,6 +6,7 @@ using HomeDashboardBatch.Configs.Parameters.Financial;
 using HomeDashboardBatch.Filters;
 using HomeDashboardBatch.Tasks.Financial;
 using HomeDashboardBatch.Tasks.Financial.Investment.StockPriceInvestmentTrustScrapingTargets;
+using HomeDashboardBatch.Tasks.Network;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,5 +31,6 @@ var app = ConsoleApp.Create();
 
 app.Add<MoneyForwardScraping>("money-forward-scraping");
 app.Add<InvestmentTask>("investment");
+app.Add<NetworkTask>("network");
 app.UseFilter<ErrorHandlerFilter>();
 app.Run(args);
